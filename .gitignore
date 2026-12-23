@@ -1,0 +1,6 @@
+*.evtx
+*.etl
+*.zip
+.venv/
+__pycache__/
+*.tmp

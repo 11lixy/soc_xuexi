@@ -1,0 +1,34 @@
+# Sigma 规则骨架（复制到 rules/ 后改名，按天填写）
+# 参考文档：https://sigmahq.io/docs/basics/rules.html
+title: TODO 规则标题（写清检测了什么）
+id: TODO 可选 uuid
+status: experimental
+description: TODO 一句话说明检测目标与 ATT&CK 技术
+references:
+  - https://attack.mitre.org/techniques/TODO/
+author: TODO 你的名字
+date: TODO 2027/01/XX
+logsource:
+  category: process_creation   # TODO: process_creation / registry_set / file_event ...
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\TODO.exe'        # TODO 关键进程
+    CommandLine|contains: 'TODO'        # TODO 关键参数
+  filter_legit:
+    User|contains: 'svc_'              # TODO 可选：白名单，避免误报
+  condition: selection and not filter_legit
+fields:
+  - CommandLine
+  - ParentImage
+  - User
+falsepositives:
+  - TODO 已知合法场景
+level: medium                 # TODO: informational / low / medium / high / critical
+
+# 验证记录（必填）
+# 验证日期：
+# 测试方式（Atomic 编号 / 样本文件名）：
+# 命中条数：
+# 误报来源：
+# 误报处理：
