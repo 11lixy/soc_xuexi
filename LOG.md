@@ -11,7 +11,7 @@
 | 3 | 12-25 | Sysmon | ✅ | 15.31 Running；day03-sysmon.evtx 22 条事件，含 8 条 ID 1 |
 | 4 | 12-26 | Atomic 首跑 | ✅ | 已装 Atomic 2.1.0/atomics 354 目录；day04-encoded.evtx 1427 条，含 6 条 ID1+EncodedCommand |
 | 5 | 12-27 | 复盘 + 周报 #1 | ✅ | 周报已交；工单字段与状态机设计完成；day05.evtx 3794 条已收 |
-| 6 | 12-28 | Splunk 搭建 | ⬜ | |
+| 6 | 12-28 | Splunk 搭建 | ✅ | Splunk 10.9.0.3 on 云服务器；Sysmon 5032 + Security 1681 事件入库 |
 | 7 | 12-29 | 字段与 SPL | ⬜ | |
 
 ## 第二周（Day 8–14，12-30 ~ 01-05）
@@ -114,3 +114,9 @@
 - day05.evtx：3794 条事件，时间 2026-12-23 17:01 → 2026-12-24 14:36，含 ID 1/3/11/13/15/22
 - 09-工单/工单字段与状态机.md 已由助手完成设计（11 节）
 - 周报 missing 项（踩坑/验证/下周计划）不阻塞，后续补
+
+### [Day 06] 验收通过
+- 云服务器 Ubuntu 24.04 装 Splunk 10.9.0.3（splunk 用户运行），开启 9997
+- Win10 VM 装 UF，服务账户改 LocalSystem 后 Sysmon 通道 errorCode=5 消失
+- Splunk 检索：XmlWinEventLog:Microsoft-Windows-Sysmon/Operational 5032 条、XmlWinEventLog:Security 1681 条
+- 安全提醒：8000 端口正从公网访问，需关闭公网 8000 改 SSH 隧道
