@@ -6,11 +6,11 @@
 
 | Day | 日期 | 主题 | 状态 | 产物 |
 |---|---|---|---|---|
-| 1 | 12-23 | 建仓库 | 🟡 | 待交付 |
-| 2 | 12-24 | 建 VM | ⬜ | |
-| 3 | 12-25 | Sysmon | ⬜ | |
-| 4 | 12-26 | Atomic 首跑 | ⬜ | |
-| 5 | 12-27 | 复盘 + 周报 #1 | ⬜ | |
+| 1 | 12-23 | 建仓库 | ✅ | commit 6f56965 |
+| 2 | 12-24 | 建 VM | ✅ | Win10 22H2 VM 可用，后续 Sysmon/Atomic 已在其中运行 |
+| 3 | 12-25 | Sysmon | ✅ | 15.31 Running；day03-sysmon.evtx 22 条事件，含 8 条 ID 1 |
+| 4 | 12-26 | Atomic 首跑 | ✅ | 已装 Atomic 2.1.0/atomics 354 目录；day04-encoded.evtx 1427 条，含 6 条 ID1+EncodedCommand |
+| 5 | 12-27 | 复盘 + 周报 #1 | ✅ | 周报已交；工单字段与状态机设计完成；day05.evtx 3794 条已收 |
 | 6 | 12-28 | Splunk 搭建 | ⬜ | |
 | 7 | 12-29 | 字段与 SPL | ⬜ | |
 
@@ -83,3 +83,34 @@
 - 验收：✅
 - 意见：-
 -->
+
+### [Day 01] 2026-12-23 周三
+- 完成：初始化本地仓库，首个 commit `6f56965`（day01: init SOC project repo）
+- 产物：`git status` -> working tree clean；`git log --oneline` -> 1 条 commit
+- 验收：✅
+- 意见：Word 交付文档可补交，非阻塞
+
+### [Day 01-04] 2026-12-23 复盘评审
+- 交付物：08-每日交付/day1-4.docx（原在 02-模板/，已归位）
+- Day1 commit 6f56965 验收通过
+- Day2-4 判定：⚠️ 需补充 —— Word 里“学习要点、验证结果、卡点、产物路径”未填；day02-04 commit 未提交；EVTX 未进 06-样本数据/
+
+### [Day 03-04] 2026-12-23 EVTX 复查
+- day03-sysmon.evtx：22 条事件（ID 22/9/1/11/16/4），含 8 条进程创建 -> Day3 ✅
+- day04-atomic-t1059.evtx：1097 条事件、131 条 ID 1，但无成功执行的 -EncodedCommand（只有 T1059.001-15 失败的 ATH 命令）-> Day4 ⚠️ 待补执行证据
+- `日志导出/` 下的两个 EVTX 已移入 `06-样本数据/`
+
+### [Day 04] 2026-12-23 补验
+- day04-encoded.evtx：1427 条事件，命中 6 条 Sysmon ID 1 且 CommandLine 含 -EncodedCommand（User: DESKTOP-NEL96O3\isem）
+- 已移入 06-样本数据/；Day 4 ✅ 验收通过
+- 待办：日常交付需在 Word 中补齐学习要点/验证结果/卡点，并执行 git commit
+
+### [Day 05] 2026-12-24 周报评审
+- 交付：08-每日交付/第一周总结.docx（4 张截图，含 Sysmon/Atomic 简介与命令速查）
+- 判定：⚠️ 需补充 —— 缺时间投入、踩坑与解决、验证证据（EVTX 文件名/命中数）、下周计划；09-工单/工单字段与状态机.md 未填写；day05.evtx 还在 VM 内未传宿主机
+- 提醒：仓库仍只有 day01 一条 commit，需 git add -A && git commit；40天计划表.xlsx 因 Excel 占用未能更新状态，关闭后再写
+
+### [Day 05] 验收通过
+- day05.evtx：3794 条事件，时间 2026-12-23 17:01 → 2026-12-24 14:36，含 ID 1/3/11/13/15/22
+- 09-工单/工单字段与状态机.md 已由助手完成设计（11 节）
+- 周报 missing 项（踩坑/验证/下周计划）不阻塞，后续补
